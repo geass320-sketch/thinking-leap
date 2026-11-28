@@ -1,0 +1,15 @@
+{
+  "id": "AE-001",
+  "domain": "after-effects",
+  "goal": "批量统一一组 AE 动效镜头的视觉参数",
+  "baseline": "逐个合成检查并修改参数",
+  "pattern_tags": ["many_objects", "shared_attribute", "preserve_exceptions"],
+  "constraints": ["不改变关键帧节奏和已有表达式的有效性"],
+  "acceptance": ["输出视觉参数一致", "特例和渲染正常"],
+  "observed_conditions": {
+    "shared_controller_exists": null,
+    "exception_rules_identified": false
+  },
+  "risk": "low",
+  "notice": "跨软件类比仅用于提出假设，不能直接认定 Blender 的实现适用于 AE。"
+}

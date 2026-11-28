@@ -1,0 +1,11 @@
+{
+  "id": "SIMPLE-001",
+  "domain": "documents",
+  "goal": "修正一个句子中的错别字",
+  "baseline": "直接修正并核对上下文",
+  "pattern_tags": ["single_edit"],
+  "constraints": ["保留原意和句式"],
+  "acceptance": ["错字已改正", "原意不变"],
+  "observed_conditions": {},
+  "risk": "low"
+}

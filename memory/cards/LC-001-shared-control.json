@@ -1,0 +1,21 @@
+{
+  "id": "LC-001",
+  "title": "共享控制替代逐项修改",
+  "status": "hypothesis",
+  "mechanism": "reframing",
+  "invariant": "多个对象需保持共同属性的一致变化，同时保留必要的局部差异",
+  "pattern_tags": ["many_objects", "shared_attribute", "preserve_exceptions"],
+  "old_unit": "单个镜头或对象",
+  "new_unit": "共享参数或控制层",
+  "insight": "先识别可统一控制的变量，再把重复编辑转化为一次控制源修改及差异验收。",
+  "documented_domains": ["blender"],
+  "candidate_domains": ["after-effects", "powerpoint"],
+  "preconditions": ["shared_controller_exists", "exception_rules_identified"],
+  "verification_plan": "比较全部目标对象的公共属性，并对预先列出的例外逐项回归；同时核对渲染/导出结果。",
+  "fallback": "回到逐项修改，同时保留原始工程和已核验的差异记录。",
+  "relations": [
+    {"type": "composes_with", "target": "LC-002", "reason": "共享参数可由单一数据源驱动，前提是目标软件支持稳定映射。"}
+  ],
+  "evidence_refs": [],
+  "note": "假设性示例。documented_domains 仅表示有文字案例，绝不意味着实测成功。"
+}

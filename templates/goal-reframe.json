@@ -1,0 +1,33 @@
+{
+  "id": "GR-NEW",
+  "request": {
+    "verbatim": "用户原始需求的准确摘录",
+    "outcome": "用户真正希望交付的成果，不能擅自替换",
+    "goal_confidence": "explicit",
+    "method": "用户提出的方法或做法",
+    "method_status": "suggested",
+    "hard_constraints": ["不能改变的限制条件"],
+    "acceptance": ["用户可观察到的验收条件"],
+    "risk": "low"
+  },
+  "baseline": {
+    "method": "当前常规方法",
+    "work_unit": "原始工作粒度"
+  },
+  "observed_conditions": {"可通过工具或人工核实的条件": null},
+  "candidates": [
+    {
+      "id": "CANDIDATE-1",
+      "change_type": "granularity",
+      "proposed_outcome": "用户真正希望交付的成果，不能擅自替换",
+      "work_unit": "建议采用的新工作粒度",
+      "method": "可能更短的路径",
+      "rationale": "关键的结构性洞见",
+      "preserves": {"goal": true, "constraints": null, "acceptance": null},
+      "required_conditions": ["可通过工具或人工核实的条件"],
+      "counterexample": "让这个路径失效的反证",
+      "evidence_refs": [],
+      "approval_ref": null
+    }
+  ]
+}

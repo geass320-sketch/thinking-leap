@@ -1,0 +1,29 @@
+{
+  "id": "GR-AE-004",
+  "request": {
+    "verbatim": "保持这些 AE 片段的文字动画风格一致。",
+    "outcome": "所有片段文字动画风格一致",
+    "goal_confidence": "explicit",
+    "method_status": "unspecified",
+    "hard_constraints": ["保留源项目"],
+    "acceptance": ["每条片段的动画可复核"],
+    "risk": "low"
+  },
+  "baseline": {"method": "逐条片段修改", "work_unit": "独立片段"},
+  "observed_conditions": {"comp_expression_supported": null},
+  "candidates": [
+    {
+      "id": "AE-CONTROLLER",
+      "change_type": "granularity",
+      "proposed_outcome": "所有片段文字动画风格一致",
+      "work_unit": "共享表达式或控制器",
+      "method": "用共享控制器统一片段动画，再独立检查输出",
+      "rationale": "可能存在统一参数层，须先验证 AE 项目可用性",
+      "preserves": {"goal": true, "constraints": true, "acceptance": true},
+      "required_conditions": ["comp_expression_supported"],
+      "counterexample": "效果由不兼容插件驱动，无法参数联动",
+      "evidence_refs": [],
+      "approval_ref": null
+    }
+  ]
+}

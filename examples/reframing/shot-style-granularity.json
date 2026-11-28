@@ -1,0 +1,37 @@
+{
+  "id": "GR-BL-001",
+  "request": {
+    "verbatim": "把80个镜头的灯光调统一，保留几个特殊镜头自己的光效。",
+    "outcome": "80个镜头形成一致的灯光语言，同时保留已批准的特殊镜头差异",
+    "goal_confidence": "explicit",
+    "method": "逐个镜头调灯光",
+    "method_status": "suggested",
+    "hard_constraints": ["保留原始工程", "不得覆盖特殊镜头参数"],
+    "acceptance": ["逐镜头复核灯光一致性", "特殊镜头符合参考", "渲染输出无缺失"],
+    "risk": "low"
+  },
+  "baseline": {
+    "method": "逐镜头调灯光并渲染预览",
+    "work_unit": "单个镜头"
+  },
+  "observed_conditions": {
+    "shared_light_rig_supported": true,
+    "shot_exceptions_mapped": true
+  },
+  "candidates": [
+    {
+      "id": "BL-SHARED-RIG",
+      "change_type": "granularity",
+      "proposed_outcome": "80个镜头形成一致的灯光语言，同时保留已批准的特殊镜头差异",
+      "work_unit": "共享灯光控制层与少数例外",
+      "method": "使用可复用灯光控制层，针对特例保留独立覆盖，再逐镜头验证",
+      "rationale": "把重复对象上的一致性要求提升到共同控制变量",
+      "preserves": {"goal": true, "constraints": true, "acceptance": true},
+      "required_conditions": ["shared_light_rig_supported", "shot_exceptions_mapped"],
+      "counterexample": "每个镜头的光照必须由完全独立且不兼容的场景实现",
+      "evidence_refs": [],
+      "approval_ref": null
+    }
+  ],
+  "notice": "以上验证条件均为示例假设，并未检查真实 Blender 工程。"
+}

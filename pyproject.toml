@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thinking-leap"
+version = "0.3.0"
+description = "Thinking Leap: cognitive reframing protocol and evidence-aware testing for AI agents"
+requires-python = ">=3.10"
+authors = [{name = "Thinking Leap contributors"}]
+
+[tool.setuptools]
+packages = ["thinking_leap"]

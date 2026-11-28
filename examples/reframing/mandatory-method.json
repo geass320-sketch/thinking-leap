@@ -1,0 +1,30 @@
+{
+  "id": "GR-DESIGN-003",
+  "request": {
+    "verbatim": "这20张水彩稿必须每张由画师手绘，不得使用程序批量生成。",
+    "outcome": "交付20张经过画师手绘的水彩稿",
+    "goal_confidence": "explicit",
+    "method": "每张由画师手绘",
+    "method_status": "mandatory",
+    "hard_constraints": ["禁止程序化生成", "保留手绘原稿"],
+    "acceptance": ["20张手绘原稿均可验收"],
+    "risk": "low"
+  },
+  "baseline": {"method": "每张由画师手绘", "work_unit": "单幅水彩稿"},
+  "observed_conditions": {"batch_available": true},
+  "candidates": [
+    {
+      "id": "PROGRAM-BATCH",
+      "change_type": "method",
+      "proposed_outcome": "交付20张经过画师手绘的水彩稿",
+      "work_unit": "单幅水彩稿",
+      "method": "通过程序批量生成水彩画",
+      "rationale": "企图节省制作时间，但与原手绘限定发生冲突",
+      "preserves": {"goal": true, "constraints": false, "acceptance": false},
+      "required_conditions": ["batch_available"],
+      "counterexample": "客户明确禁止程序生成",
+      "evidence_refs": [],
+      "approval_ref": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "BL-001",
+  "domain": "blender",
+  "goal": "让同系列镜头共享经批准的灯光风格，同时保留特殊镜头的局部差异",
+  "baseline": "逐个镜头调整灯光设置并输出预览复核",
+  "pattern_tags": ["many_objects", "shared_attribute", "preserve_exceptions"],
+  "constraints": ["保留原场景备份", "局部特殊镜头不可被统一规则覆盖"],
+  "acceptance": ["共享风格参数符合参考规范", "特例逐一验证", "渲染无缺失"],
+  "observed_conditions": {
+    "shared_controller_exists": true,
+    "exception_rules_identified": true,
+    "single_source_available": false,
+    "stable_object_mapping": null
+  },
+  "risk": "low",
+  "notice": "任务数据是演示输入。真实项目中的条件必须由人或工具核实。"
+}

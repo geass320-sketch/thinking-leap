@@ -1,0 +1,25 @@
+{
+  "id": "EXP-NEW",
+  "task_id": "TASK-NEW",
+  "data_kind": "measured",
+  "acceptance": ["双方使用相同的验收标准"],
+  "comparability": {
+    "same_model": true,
+    "same_tools": true,
+    "same_task_and_criteria": true
+  },
+  "baseline": {
+    "acceptance_passed": false,
+    "elapsed_minutes": 0,
+    "total_cost_usd": 0,
+    "human_minutes": 0,
+    "evidence_refs": ["replace_with_real_evidence_path_or_url"]
+  },
+  "leap": {
+    "acceptance_passed": false,
+    "elapsed_minutes": 0,
+    "total_cost_usd": 0,
+    "human_minutes": 0,
+    "evidence_refs": ["replace_with_real_evidence_path_or_url"]
+  }
+}

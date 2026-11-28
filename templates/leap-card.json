@@ -1,0 +1,18 @@
+{
+  "id": "LC-NEW",
+  "title": "填写结构性洞见名称",
+  "status": "hypothesis",
+  "mechanism": "reframing",
+  "invariant": "填写跨任务保持不变的结构",
+  "pattern_tags": ["replace_with_stable_pattern_tag"],
+  "old_unit": "原工作单位",
+  "new_unit": "新的工作单位",
+  "insight": "描述改变解题方式的关键洞见",
+  "documented_domains": [],
+  "candidate_domains": [],
+  "preconditions": ["replace_with_verifiable_condition_key"],
+  "verification_plan": "如何证明新路径满足原始验收，并且保留质量与安全",
+  "fallback": "条件失败时如何安全回到常规方案",
+  "relations": [],
+  "evidence_refs": []
+}

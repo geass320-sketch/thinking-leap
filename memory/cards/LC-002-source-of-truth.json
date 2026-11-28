@@ -1,0 +1,19 @@
+{
+  "id": "LC-002",
+  "title": "单一数据源驱动多端输出",
+  "status": "hypothesis",
+  "mechanism": "abstraction",
+  "invariant": "多份产物包含一组相同的可追溯数据项，需要同步更新",
+  "pattern_tags": ["many_objects", "shared_attribute", "single_source"],
+  "old_unit": "逐个文档或工程中的字段",
+  "new_unit": "结构化源数据字段",
+  "insight": "为共同数据设置稳定 ID 和可验证映射，通过更新源数据及重新生成替代多处人工修改。",
+  "documented_domains": ["documents"],
+  "candidate_domains": ["blender", "after-effects", "powerpoint"],
+  "preconditions": ["single_source_available", "stable_object_mapping"],
+  "verification_plan": "逐个核对生成产物的映射、数值与格式，并检查不应更改的内容。",
+  "fallback": "使用原来的编辑流程，逐项核对并记录更新位置。",
+  "relations": [],
+  "evidence_refs": [],
+  "note": "结构迁移假设。跨软件效果必须单独验证。"
+}

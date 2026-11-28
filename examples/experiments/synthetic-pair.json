@@ -1,0 +1,22 @@
+{
+  "id": "DEMO-001",
+  "task_id": "BL-001",
+  "data_kind": "synthetic",
+  "acceptance": ["全部镜头通过一致性检查", "特例保留", "没有渲染回归"],
+  "comparability": {"same_model": true, "same_tools": true, "same_task_and_criteria": true},
+  "baseline": {
+    "acceptance_passed": true,
+    "elapsed_minutes": 60,
+    "total_cost_usd": 4.0,
+    "human_minutes": 20,
+    "evidence_refs": []
+  },
+  "leap": {
+    "acceptance_passed": true,
+    "elapsed_minutes": 25,
+    "total_cost_usd": 2.0,
+    "human_minutes": 8,
+    "evidence_refs": []
+  },
+  "notice": "所有数字为合成演示。不能用于宣称实际性能、节省率或因果效应。"
+}

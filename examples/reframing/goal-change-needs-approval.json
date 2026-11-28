@@ -1,0 +1,29 @@
+{
+  "id": "GR-BL-002",
+  "request": {
+    "verbatim": "我要100个不同的产品镜头，全部要能交付给客户。",
+    "outcome": "交付100个各自独立可用的产品镜头",
+    "goal_confidence": "explicit",
+    "method_status": "unspecified",
+    "hard_constraints": ["客户逐镜头验收", "项目素材保密"],
+    "acceptance": ["100个镜头均存在且可独立交付"],
+    "risk": "low"
+  },
+  "baseline": {"method": "按100个镜头制作并逐一验收", "work_unit": "单个镜头"},
+  "observed_conditions": {},
+  "candidates": [
+    {
+      "id": "REDUCE-TO-TWELVE",
+      "change_type": "goal",
+      "proposed_outcome": "交付12个可重复使用的镜头母版",
+      "work_unit": "母版",
+      "method": "只制作12个母版用于复用",
+      "rationale": "大幅降低产出件数，但改变了客户原目标",
+      "preserves": {"goal": false, "constraints": true, "acceptance": null},
+      "required_conditions": [],
+      "counterexample": "合同要求交付100个独立镜头文件",
+      "evidence_refs": [],
+      "approval_ref": null
+    }
+  ]
+}

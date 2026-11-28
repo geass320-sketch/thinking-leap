@@ -1,0 +1,13 @@
+{
+  "id": "TASK-NEW",
+  "domain": "your_domain",
+  "goal": "预期交付成果",
+  "baseline": "常规可行方案",
+  "pattern_tags": ["replace_with_stable_pattern_tag"],
+  "constraints": ["不能破坏的约束"],
+  "acceptance": ["可以证实的验收条件"],
+  "observed_conditions": {
+    "replace_with_verifiable_condition_key": null
+  },
+  "risk": "low"
+}
