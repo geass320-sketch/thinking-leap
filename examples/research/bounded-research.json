@@ -1,0 +1,38 @@
+{
+  "id": "RESEARCH-SHARED-LIGHT",
+  "decision": "是否为镜头一致性任务试用共享灯光控制层",
+  "tasks": [
+    {
+      "id": "R1",
+      "question": "现有工程是否支持共享控制并保留镜头例外？",
+      "scope": "一个普通镜头与一个例外镜头的工程副本",
+      "decision": "是否值得做小规模试验",
+      "status": "open",
+      "steps_used": 0,
+      "source_ids": [],
+      "critical": true
+    },
+    {
+      "id": "R2",
+      "question": "现有工程是否支持共享控制并保留镜头例外？",
+      "scope": "一个普通镜头与一个例外镜头的工程副本",
+      "decision": "是否值得做小规模试验",
+      "status": "open",
+      "steps_used": 1,
+      "source_ids": [],
+      "critical": true
+    },
+    {
+      "id": "R3",
+      "question": "试验输出是否满足锁定的逐镜头验收要求？",
+      "scope": "对照渲染及原始验收表",
+      "decision": "是否可扩展到其他镜头",
+      "status": "open",
+      "steps_used": 0,
+      "source_ids": [],
+      "critical": true
+    }
+  ],
+  "sources": [],
+  "notice": "模拟案例，没有读取真实 Blender 工程；R2 是重复探索，已花费的 1 步仍计入总预算。"
+}

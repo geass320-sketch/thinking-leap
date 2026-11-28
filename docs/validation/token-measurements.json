@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-28",
+  "tiktoken_version": "0.14.0",
+  "kind": "local_text_measurement",
+  "scope": "Synthetic fixture and core Skill text only; excludes optional references, chat framing, reasoning and model outputs. Not a production cost or accuracy measurement.",
+  "encodings": [
+    {
+      "encoding": "o200k_base",
+      "context_fixture": {
+        "status": "measured",
+        "encoding": "o200k_base",
+        "original_characters": 301,
+        "candidate_characters": 250,
+        "original_tokens": 180,
+        "candidate_tokens": 150,
+        "saving_fraction": 0.16666666666666666,
+        "token_saving_claim": true,
+        "scope": "rendered text including source headers; excludes archive and request framing",
+        "selected_tokens": 150,
+        "selected_saving_fraction": 0.16666666666666666
+      },
+      "skill_core": {
+        "v0_3_tokens": 915,
+        "v0_4_tokens": 660
+      },
+      "declared_locks_preserved": true,
+      "archive_restoration": "passed"
+    },
+    {
+      "encoding": "cl100k_base",
+      "context_fixture": {
+        "status": "measured",
+        "encoding": "cl100k_base",
+        "original_characters": 301,
+        "candidate_characters": 250,
+        "original_tokens": 227,
+        "candidate_tokens": 188,
+        "saving_fraction": 0.17180616740088106,
+        "token_saving_claim": true,
+        "scope": "rendered text including source headers; excludes archive and request framing",
+        "selected_tokens": 188,
+        "selected_saving_fraction": 0.17180616740088106
+      },
+      "skill_core": {
+        "v0_3_tokens": 1292,
+        "v0_4_tokens": 911
+      },
+      "declared_locks_preserved": true,
+      "archive_restoration": "passed"
+    }
+  ]
+}

@@ -3,6 +3,12 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+
 jobs:
   unittest:
     runs-on: ${{ matrix.os }}

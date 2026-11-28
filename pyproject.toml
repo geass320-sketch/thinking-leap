@@ -4,10 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "thinking-leap"
-version = "0.3.0"
-description = "Thinking Leap: cognitive reframing protocol and evidence-aware testing for AI agents"
+version = "0.4.0b1"
+description = "Thinking Leap: bounded research, reversible context and goal-preserving decision review"
 requires-python = ">=3.10"
 authors = [{name = "Thinking Leap contributors"}]
+
+[project.optional-dependencies]
+tokens = ["tiktoken>=0.7,<1"]
 
 [tool.setuptools]
 packages = ["thinking_leap"]

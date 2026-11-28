@@ -1,12 +1,12 @@
 # 发布到 GitHub（Windows PowerShell）
 
-目标仓库：`geass320-sketch/thinking-leap`，建议公开可见（Public）。**以下命令仅在你确认要公开源码后执行。**
+目标仓库：`geass320-sketch/thinking-leap`，公开可见（Public）。本次用户已要求整理并上传发布。当前发布候选为 `v0.4.0-beta.1`，使用已有授权完成；缺少登录或仓库创建能力时，只在最后一步处理访问。
 
 ## 先核对
 
 1. 阅读 README，核查所有文件没有客户机密、API Key、私有素材和未经授权的第三方代码。
-2. 先决定是否需要 LICENSE。当前未加入许可证，公开可见不等于开放使用许可。
-3. 如准备使用之前提供的 Logo，先确认与其他品牌的区分度及使用权。当前源码包未自动将那张类似现有品牌的图片设为仓库标志。
+2. 本版沿用未选许可证状态，公开可见不等于开放使用许可；所有者以后可另行选择授权。
+3. Logo 保留为历史参考文件，未设置为发布标识。
 4. 运行：`python -m unittest discover -s tests -v`。
 
 ## A. 使用 GitHub CLI 一次创建并推送（推荐）
@@ -23,7 +23,7 @@ gh auth status
 ```powershell
 git init
 git add .
-git commit -m "feat: thinking-leap v0.3 goal reframing"
+git commit -m "feat: integrate bounded research and reversible context in Thinking Leap"
 gh repo create geass320-sketch/thinking-leap --public --source . --remote origin --push
 ```
 
@@ -36,7 +36,7 @@ gh repo create geass320-sketch/thinking-leap --public --source . --remote origin
 ```powershell
 git init
 git add .
-git commit -m "feat: thinking-leap v0.3 goal reframing"
+git commit -m "feat: integrate bounded research and reversible context in Thinking Leap"
 git branch -M main
 git remote add origin https://github.com/geass320-sketch/thinking-leap.git
 git push -u origin main
@@ -45,3 +45,19 @@ git push -u origin main
 最后访问 https://github.com/geass320-sketch/thinking-leap，确认仓库的 Public 状态与文件完整性。
 
 若命令需要身份信息或权限，按 GitHub 的登录提示操作；不要把 GitHub Token 粘贴给聊天助手。
+
+## 发布测试版
+
+先确认 `main` 为已测试版本，保留恢复的 v0.3.0 基线及本次独立变更。已有标签时核对其指向，不能强制覆盖。
+
+```powershell
+git tag v0.4.0-beta.1
+git push origin v0.4.0-beta.1
+gh release create v0.4.0-beta.1 --repo geass320-sketch/thinking-leap --title "思维跃迁 v0.4.0-beta.1" --notes-file docs/release-v0.4.0-beta.1.md --prerelease --verify-tag
+```
+
+验证仓库可见性、最新提交、Release 的 prerelease 标记及 CI 状态。没有观察到远程结果时，不报告已发布。CI 若失败，应先修复具体问题后再扩大使用。
+
+## 回退
+
+代码变更以独立提交保留。需要撤回时以 `git revert` 创建逆向提交，重新跑测试后推送；不要使用强制推送覆盖用户历史。调查旧版本时从 `v0.3.0` 新建分支，原分支与成果均保留。

@@ -1,0 +1,32 @@
+{
+  "id": "CTX-DIRECTOR-001",
+  "encoding": "o200k_base",
+  "locked_spans": ["不得改台词", "最多 20 个 CUT", "16:9", "对白：回家。"],
+  "blocks": [
+    {
+      "id": "goal", "kind": "protected",
+      "text": "交付完整分镜；不得改台词；最多 20 个 CUT；16:9；对白：回家。",
+      "source_ref": "synthetic-brief-v1", "locator": "目标与验收"
+    },
+    {
+      "id": "finding-a", "kind": "evidence",
+      "text": "模拟来源 A 记录：镜头复查耗时 10 分钟，未进行独立复测。",
+      "source_ref": "synthetic-source-a", "locator": "观察 1"
+    },
+    {
+      "id": "finding-b", "kind": "conflict",
+      "text": "模拟来源 B 记录：同一项复查耗时 30 分钟，计时边界与 A 可能不同，差异待核实。",
+      "source_ref": "synthetic-source-b", "locator": "观察 2"
+    },
+    {
+      "id": "background", "kind": "optional",
+      "text": "人物和场景清单已记录在素材表。此段仅为重复提醒。",
+      "source_ref": "synthetic-notes", "locator": "素材说明"
+    },
+    {
+      "id": "background-repeat", "kind": "optional",
+      "text": "人物和场景清单已记录在素材表。此段仅为重复提醒。",
+      "source_ref": "synthetic-notes", "locator": "素材说明"
+    }
+  ]
+}

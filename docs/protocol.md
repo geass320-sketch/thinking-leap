@@ -1,5 +1,13 @@
 # 认知协议：只做有价值的跃迁
 
+## v0.4 统一入口
+
+在原目标契约内执行：锁定目标 → 必要时重审假设 → 按缺口研究 → 保护上下文 → 比较至多两个路径 → 原标准验收。
+
+深度研究和压缩属于同一认知流程，不要求每项任务都进入全部阶段。默认总研究工具步骤 8、每问题 3、临时并行上限 2、最多一次关键补查。示例：`python -m thinking_leap think examples/workflows/director-review.json`。
+
+实际规则集中于可携带的 [目标规则](../.agents/skills/thinking-leap/references/decision.md)、[研究规则](../.agents/skills/thinking-leap/references/research.md) 和[压缩规则](../.agents/skills/thinking-leap/references/context.md)。避免在多处复制后产生冲突。CLI 是记录预检工具，宿主负责真实研究、工具调用、账本与验收。
+
 ## 目标与方法先分开
 
 新版本先按 `docs/goal-reframing.md` 建立 Goal Contract：保留用户原话，锁定成果、硬约束、验收条件，并确认方法是建议还是强制。可以质疑分工和实现路径，若新方案改变了原目标必须先征得用户批准。离线候选预检命令为 `python -m thinking_leap reframe <case.json>`。
@@ -26,7 +34,7 @@
 
 `documented_domains` 表示卡片作者记录过此类应用，并非自动验证。`candidate_domains` 表示待测试的新领域。`observed_conditions` 的 `null` 表示未知，绝不能当作 `true`。
 
-当候选条件不满足时，使用 Baseline；条件尚未确认时，先做最小前提测试。风险中高、发布、删除、越权写入、付费操作必须获得授权。
+当候选条件不满足时，使用 Baseline；条件尚未确认时，先做最小前提测试。涉及授权边界的操作先核对现有会话授权；已覆盖的动作继续执行，范围变化或权限缺失才请求新的决定。
 
 ## 与通用 Agent 的分层
 

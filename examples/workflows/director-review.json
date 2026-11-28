@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "id": "WF-DIRECTOR-001",
+  "goal_case": {
+    "id": "GR-BL-001",
+    "request": {
+      "verbatim": "把80个镜头的灯光调统一，保留几个特殊镜头自己的光效。",
+      "outcome": "80个镜头形成一致的灯光语言，同时保留已批准的特殊镜头差异",
+      "goal_confidence": "explicit",
+      "method": "逐个镜头调灯光",
+      "method_status": "suggested",
+      "hard_constraints": [
+        "保留原始工程",
+        "不得覆盖特殊镜头参数"
+      ],
+      "acceptance": [
+        "逐镜头复核灯光一致性",
+        "特殊镜头符合参考",
+        "渲染输出无缺失"
+      ],
+      "risk": "low"
+    },
+    "baseline": {
+      "method": "逐镜头调灯光并渲染预览",
+      "work_unit": "单个镜头"
+    },
+    "observed_conditions": {
+      "shared_light_rig_supported": null,
+      "shot_exceptions_mapped": null
+    },
+    "candidates": [
+      {
+        "id": "BL-SHARED-RIG",
+        "change_type": "granularity",
+        "proposed_outcome": "80个镜头形成一致的灯光语言，同时保留已批准的特殊镜头差异",
+        "work_unit": "共享灯光控制层与少数例外",
+        "method": "使用可复用灯光控制层，针对特例保留独立覆盖，再逐镜头验证",
+        "rationale": "把重复对象上的一致性要求提升到共同控制变量",
+        "preserves": {
+          "goal": true,
+          "constraints": true,
+          "acceptance": true
+        },
+        "required_conditions": [
+          "shared_light_rig_supported",
+          "shot_exceptions_mapped"
+        ],
+        "counterexample": "每个镜头的光照必须由完全独立且不兼容的场景实现",
+        "evidence_refs": [],
+        "approval_ref": null
+      }
+    ],
+    "notice": "以上验证条件均为示例假设，并未检查真实 Blender 工程。"
+  },
+  "signals": {
+    "repeated_failures": 2,
+    "goal_conflict": false,
+    "cost_overrun": false,
+    "reframe_rounds_used": 0
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "statement": "现有工程可使用共享灯光控制层且保留特殊镜头",
+      "category": "boundary",
+      "status": "unverified",
+      "critical": true,
+      "evidence_refs": []
+    }
+  ],
+  "research": {
+    "id": "RESEARCH-SHARED-LIGHT",
+    "decision": "是否为镜头一致性任务试用共享灯光控制层",
+    "tasks": [
+      {
+        "id": "R1",
+        "question": "现有工程是否支持共享控制并保留镜头例外？",
+        "scope": "一个普通镜头与一个例外镜头的工程副本",
+        "decision": "是否值得做小规模试验",
+        "status": "open",
+        "steps_used": 0,
+        "source_ids": [],
+        "critical": true
+      },
+      {
+        "id": "R2",
+        "question": "现有工程是否支持共享控制并保留镜头例外？",
+        "scope": "一个普通镜头与一个例外镜头的工程副本",
+        "decision": "是否值得做小规模试验",
+        "status": "open",
+        "steps_used": 1,
+        "source_ids": [],
+        "critical": true
+      },
+      {
+        "id": "R3",
+        "question": "试验输出是否满足锁定的逐镜头验收要求？",
+        "scope": "对照渲染及原始验收表",
+        "decision": "是否可扩展到其他镜头",
+        "status": "open",
+        "steps_used": 0,
+        "source_ids": [],
+        "critical": true
+      }
+    ],
+    "sources": [],
+    "notice": "模拟案例，没有读取真实 Blender 工程；R2 是重复探索，已花费的 1 步仍计入总预算。"
+  },
+  "context": {
+    "id": "CTX-WF-DIRECTOR",
+    "encoding": "o200k_base",
+    "blocks": [
+      {
+        "id": "contract",
+        "kind": "protected",
+        "text": "把80个镜头的灯光调统一，保留几个特殊镜头自己的光效。\n80个镜头形成一致的灯光语言，同时保留已批准的特殊镜头差异\n保留原始工程\n不得覆盖特殊镜头参数\n逐镜头复核灯光一致性\n特殊镜头符合参考\n渲染输出无缺失",
+        "source_ref": "synthetic-goal-contract",
+        "locator": "成果与验收"
+      },
+      {
+        "id": "background",
+        "kind": "optional",
+        "text": "素材已登记，请参考资产表；本段是可删除的重复提示。",
+        "source_ref": "synthetic-asset-table",
+        "locator": "提醒"
+      },
+      {
+        "id": "background-repeat",
+        "kind": "optional",
+        "text": "素材已登记，请参考资产表；本段是可删除的重复提示。",
+        "source_ref": "synthetic-asset-table",
+        "locator": "提醒"
+      }
+    ]
+  },
+  "notice": "全部为模拟任务和自报记录；没有读取工程、执行研究或调用模型。"
+}

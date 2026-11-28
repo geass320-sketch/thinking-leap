@@ -1,5 +1,11 @@
 # 相关研究与可借鉴机制
 
+## v0.4 已落地的来源
+
+DemoLab 的有界研究纪律、LLMLingua/ACON/Selective Context 的保护与压缩原则、tiktoken 的明确编码计量，以及 qwskill 的问题重审方向，已通过独立实现接入同一 Skill。核查版本、许可边界与未采用能力见 [来源说明](../THIRD_PARTY_NOTICES.md)。未部署上游模型，也没有继承论文中的性能数据。
+
+以下为 v0.2/v0.3 已记录的研究线索，继续保留供后续按需查证。
+
 本项目独立实现轻量协议，并未复制以下项目代码。若后续引入第三方依赖，应另行审阅版本、许可证和安全边界。
 
 - **Buffer of Thoughts**: https://github.com/YangLing0818/buffer-of-thought-llm ；借鉴任务提炼与复用高层思维模板的思想。原论文的基准结论不能直接外推到设计生产。

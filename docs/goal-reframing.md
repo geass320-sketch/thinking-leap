@@ -74,3 +74,5 @@ python -m thinking_leap reframe examples/reframing/unknown-precondition.json
 ## 7. 与其他模块的关系
 
 Goal Reframing 是认知入口；已有的 `match` 负责查找候选 LeapCard；`compare` 负责比较两组用户提供的运行记录。无需每项任务都调用全部命令。简单任务直接完成。
+
+v0.4 的 `think` 在一次预检中组合目标、假设、研究预算和上下文保护。它会把用户原话、目标、硬约束、验收及强制方法自动传入上下文保护检查，避免摘要遗漏契约。该检查仍无法理解所有语义。`check_existing_authorization` 表示宿主核对已有授权；授权已经覆盖时，不要求用户重复批准。

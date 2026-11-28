@@ -31,6 +31,14 @@ def _string(obj: dict, key: str, *, label: str = "object") -> str:
     return value
 
 
+def _choice(obj: dict, key: str, choices, *, label: str = "object") -> str:
+    """Validate the type before set membership, including malformed JSON values."""
+    value = _string(obj, key, label=label)
+    if value not in choices:
+        raise InvalidData(f"{label}.{key} is invalid")
+    return value
+
+
 def _strings(obj: dict, key: str, *, label: str = "object", empty_ok: bool = True) -> list[str]:
     value = obj.get(key)
     if not isinstance(value, list) or not all(isinstance(s, str) and s.strip() for s in value):
@@ -46,10 +54,8 @@ def validate_card(card: dict[str, Any]) -> None:
     _obj(card, "card")
     _string(card, "id", label="card")
     _string(card, "title", label="card")
-    if card.get("status") not in STATUS:
-        raise InvalidData("card.status is invalid")
-    if card.get("mechanism") not in MECHANISMS:
-        raise InvalidData("card.mechanism is invalid")
+    _choice(card, "status", STATUS, label="card")
+    _choice(card, "mechanism", MECHANISMS, label="card")
     _string(card, "invariant", label="card")
     _strings(card, "pattern_tags", label="card", empty_ok=False)
     _string(card, "old_unit", label="card")
@@ -68,8 +74,7 @@ def validate_card(card: dict[str, Any]) -> None:
         raise InvalidData("card.relations must be a list")
     for i, rel in enumerate(card.get("relations", [])):
         _obj(rel, f"relations[{i}]")
-        if rel.get("type") not in RELATIONS:
-            raise InvalidData(f"relations[{i}].type is invalid")
+        _choice(rel, "type", RELATIONS, label=f"relations[{i}]")
         _string(rel, "target", label=f"relations[{i}]")
         _string(rel, "reason", label=f"relations[{i}]")
         if rel["target"] == card["id"]:
@@ -95,8 +100,7 @@ def validate_task(task: dict[str, Any]) -> None:
     checks = _obj(task.get("observed_conditions"), "task.observed_conditions")
     if any(not isinstance(k, str) or not k or (v is not True and v is not False and v is not None) for k, v in checks.items()):
         raise InvalidData("task.observed_conditions values must be true / false / null")
-    if task.get("risk") not in ("low", "medium", "high"):
-        raise InvalidData("task.risk must be low, medium or high")
+    _choice(task, "risk", ("low", "medium", "high"), label="task")
 
 
 def load_cards(folder: Path) -> list[dict[str, Any]]:
@@ -116,11 +120,41 @@ def load_cards(folder: Path) -> list[dict[str, Any]]:
 def match_task(task: dict[str, Any], cards: list[dict[str, Any]], *, minimum_overlap: float = 0.5) -> dict[str, Any]:
     """Match shared structural tags; never authorize task execution or skill promotion."""
     validate_task(task)
-    if isinstance(minimum_overlap, bool) or not 0 <= minimum_overlap <= 1:
+    if isinstance(minimum_overlap, bool) or not isinstance(minimum_overlap, (int, float)) or not 0 <= minimum_overlap <= 1:
         raise InvalidData("minimum_overlap must be between 0 and 1")
     for card in cards:
         validate_card(card)
-    card_ids = {card["id"] for card in cards}
+    by_id = {card["id"]: card for card in cards}
+    if len(by_id) != len(cards):
+        raise InvalidData("duplicate card ids")
+
+    def dependency_blockers(card_id: str, trail: tuple[str, ...]) -> list[str]:
+        """Check the entire required path, even if its cards do not match tags."""
+        if card_id in trail:
+            return [f"dependency cycle: {' -> '.join((*trail, card_id))}"]
+        dependency = by_id.get(card_id)
+        if dependency is None:
+            return [f"missing dependency card: {card_id}"]
+        if dependency["status"] == "deprecated":
+            return [f"dependency card deprecated: {card_id}"]
+        blockers = []
+        domain = task["domain"]
+        if domain not in dependency["documented_domains"]:
+            if domain in dependency["candidate_domains"]:
+                blockers.append(f"dependency cross-domain mapping requires local validation: {card_id}")
+            else:
+                blockers.append(f"dependency domain mapping not documented: {card_id}")
+        for condition in dependency["preconditions"]:
+            observed = task["observed_conditions"].get(condition)
+            if observed is False:
+                blockers.append(f"dependency precondition false: {card_id}/{condition}")
+            elif observed is None:
+                blockers.append(f"dependency precondition unverified: {card_id}/{condition}")
+        for relation in dependency.get("relations", []):
+            if relation["type"] == "depends_on":
+                blockers.extend(dependency_blockers(relation["target"], (*trail, card_id)))
+        return list(dict.fromkeys(blockers))
+
     results = []
     for card in cards:
         if card["status"] == "deprecated":
@@ -149,8 +183,9 @@ def match_task(task: dict[str, Any], cards: list[dict[str, Any]], *, minimum_ove
             elif observed is None:
                 blockers.append(f"precondition unverified: {condition}")
         for relation in card.get("relations", []):
-            if relation["type"] == "depends_on" and relation["target"] not in card_ids:
-                blockers.append(f"missing dependency card: {relation['target']}")
+            if relation["type"] == "depends_on":
+                blockers.extend(dependency_blockers(relation["target"], (card["id"],)))
+        blockers = list(dict.fromkeys(blockers))
         results.append({
             "card_id": card["id"],
             "title": card["title"],

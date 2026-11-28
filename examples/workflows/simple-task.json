@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "WF-SIMPLE",
+  "goal_case": {
+    "id": "GR-SIMPLE-005",
+    "request": {
+      "verbatim": "把项目 README 里的一个错别字改正。",
+      "outcome": "修正 README 中指定的错别字",
+      "goal_confidence": "explicit",
+      "method_status": "unspecified",
+      "hard_constraints": [
+        "仅改指定字词"
+      ],
+      "acceptance": [
+        "修改后的文字符合要求"
+      ],
+      "risk": "low"
+    },
+    "baseline": {
+      "method": "直接编辑指定文字并检查差异",
+      "work_unit": "单个文字修改"
+    },
+    "observed_conditions": {},
+    "candidates": []
+  },
+  "notice": "模拟输入，仅演示简单任务直接走原路径。"
+}

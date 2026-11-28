@@ -1,0 +1,4 @@
+interface:
+  display_name: "思维跃迁"
+  short_description: "锁定目标，重审假设，以有界研究与可回查压缩寻找更短的可信路径"
+  default_prompt: "使用 $thinking-leap 审视当前任务，保留原目标与验收，寻找更短的可信路径并在已有授权内完成验证。"

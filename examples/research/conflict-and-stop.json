@@ -1,0 +1,40 @@
+{
+  "id": "RESEARCH-CONFLICT",
+  "decision": "是否继续试验共享控制",
+  "phase": "gap",
+  "gap_rounds_used": 1,
+  "budget": {"total_steps": 3, "per_task_steps": 3, "max_parallel": 1},
+  "tasks": [
+    {
+      "id": "R1",
+      "question": "共享参数是否完整保留例外镜头？",
+      "scope": "同一工程版本的试验记录",
+      "decision": "是否继续试验共享控制",
+      "status": "conflicted",
+      "steps_used": 3,
+      "source_ids": ["S1", "S2"],
+      "critical": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "path": "examples/research/source-notes.md",
+      "locator": "模拟记录 1",
+      "checked_at": "2026-11-28",
+      "kind": "local",
+      "claim": "共享参数在模拟场景 A 中保留了例外。",
+      "status": "supports"
+    },
+    {
+      "id": "S2",
+      "path": "examples/research/source-notes.md",
+      "locator": "模拟记录 2",
+      "checked_at": "2026-11-28",
+      "kind": "local",
+      "claim": "模拟记录 2 声称同一例外被覆盖，原因尚未核实。",
+      "status": "opposes"
+    }
+  ],
+  "notice": "模拟冲突，不代表 Blender 的实际能力；预算用尽后停止，并保留两条相反记录。"
+}

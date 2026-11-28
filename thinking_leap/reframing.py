@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from .core import InvalidData, _obj, _string, _strings
+from .core import InvalidData, _choice, _obj, _string, _strings
 
 GOAL_CONFIDENCE = frozenset({"explicit", "inferred", "ambiguous"})
 METHOD_STATUS = frozenset({"mandatory", "suggested", "unspecified"})
@@ -29,12 +29,9 @@ def validate_goal_case(case: dict[str, Any]) -> None:
     request = _obj(case.get("request"), "case.request")
     for key in ("verbatim", "outcome"):
         _string(request, key, label="request")
-    if request.get("goal_confidence") not in GOAL_CONFIDENCE:
-        raise InvalidData("request.goal_confidence must be explicit/inferred/ambiguous")
-    if request.get("method_status") not in METHOD_STATUS:
-        raise InvalidData("request.method_status must be mandatory/suggested/unspecified")
-    if request.get("risk") not in RISK:
-        raise InvalidData("request.risk must be low/medium/high")
+    _choice(request, "goal_confidence", GOAL_CONFIDENCE, label="request")
+    _choice(request, "method_status", METHOD_STATUS, label="request")
+    _choice(request, "risk", RISK, label="request")
     _strings(request, "hard_constraints", label="request")
     _strings(request, "acceptance", label="request", empty_ok=False)
     if request["method_status"] != "unspecified":
@@ -63,8 +60,7 @@ def validate_goal_case(case: dict[str, Any]) -> None:
         if cid in ids:
             raise InvalidData(f"duplicate candidate id: {cid}")
         ids.add(cid)
-        if candidate.get("change_type") not in CHANGE_TYPES:
-            raise InvalidData(f"{prefix}.change_type is invalid")
+        _choice(candidate, "change_type", CHANGE_TYPES, label=prefix)
         for key in ("proposed_outcome", "method", "work_unit", "rationale", "counterexample"):
             _string(candidate, key, label=prefix)
         _strings(candidate, "required_conditions", label=prefix)
@@ -96,6 +92,8 @@ def review_goal_case(case: dict[str, Any]) -> dict[str, Any]:
     req = case["request"]
     baseline = case["baseline"]
     observed = case["observed_conditions"]
+    baseline_method_differs = (req["method_status"] == "mandatory"
+                               and baseline["method"].strip() != req["method"].strip())
     rows: list[dict[str, Any]] = []
 
     for candidate in case["candidates"]:
@@ -169,7 +167,15 @@ def review_goal_case(case: dict[str, Any]) -> dict[str, Any]:
         "goal_contract": {"original_goal": req["outcome"], "goal_confidence": req["goal_confidence"],
                           "hard_constraints": req["hard_constraints"], "acceptance": req["acceptance"]},
         "default_path": baseline["method"],
-        "recommendation": ("use_baseline" if not rows else "review_candidates"),
+        "baseline_review": {
+            "status": ("check_existing_authorization" if baseline_method_differs
+                       else "no_textual_method_conflict"),
+            "reasons": (["baseline wording differs from the mandatory method; verify the contract before fallback"]
+                        if baseline_method_differs else []),
+            "notice": "Text comparison is conservative and cannot certify semantic compliance with every constraint.",
+        },
+        "recommendation": ("review_candidates" if rows else
+                           "check_existing_authorization" if baseline_method_differs else "use_baseline"),
         "candidates": rows,
         "notice": (
             "Candidates and preservation flags are supplied claims, not independent findings. "
